@@ -1,0 +1,17 @@
+{
+  "name": "loop-chat-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:proxy": "node scripts/test-proxy.mjs"
+  },
+  "devDependencies": {
+    "vite": "8.3.5",
+    "ws": "^8.22.0"
+  }
+}
