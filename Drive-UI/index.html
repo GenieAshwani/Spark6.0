@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drive</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%230b57d0' d='M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brand-home" title="Go to My Drive">
+      <svg class="brand-logo" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#0b57d0" d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/>
+        <path fill="#fff" d="M11 17v-4H8l4-4 4 4h-3v4z"/>
+      </svg>
+      <span class="brand-name">Drive</span>
+    </a>
+    <label class="search">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input id="search" type="search" placeholder="Search in this folder" autocomplete="off">
+    </label>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="refresh" title="Refresh">
+        <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <button class="new-btn" id="new-btn">
+      <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+      <span>New</span>
+    </button>
+    <nav>
+      <a class="nav-item active" href="#" id="nav-home">
+        <svg viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+        <span>My Drive</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="content" id="content">
+    <div class="content-head">
+      <nav class="breadcrumbs" id="breadcrumbs"></nav>
+      <div class="view-toggle" role="group" aria-label="Layout">
+        <button id="view-list" title="List layout">
+          <svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+        </button>
+        <button id="view-grid" title="Grid layout">
+          <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm0 10h8v8H3v-8zm10-10h8v8h-8V3zm0 10h8v8h-8v-8z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="items" id="items"></div>
+    <div class="drop-overlay" id="drop-overlay">
+      <div class="drop-card">
+        <svg viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+        <div>Drop files to upload them to <strong id="drop-target"></strong></div>
+      </div>
+    </div>
+  </main>
+
+  <input type="file" id="file-input" multiple hidden>
+  <div class="menu" id="menu" role="menu"></div>
+  <div class="modal-backdrop" id="modal" hidden>
+    <form class="modal" id="modal-form">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <input id="modal-input" autocomplete="off" maxlength="255">
+      <div class="modal-actions">
+        <button type="button" class="text-btn" id="modal-cancel">Cancel</button>
+        <button type="submit" class="text-btn primary" id="modal-ok">OK</button>
+      </div>
+    </form>
+  </div>
+  <section class="uploads" id="uploads" hidden>
+    <header>
+      <span id="uploads-title">Uploads</span>
+      <button class="icon-btn small light" id="uploads-close" title="Close">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </header>
+    <ul id="uploads-list"></ul>
+  </section>
+  <div class="snackbar" id="snackbar"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
